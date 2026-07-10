@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Database Testing Framework" verbose="1">
+
+    <test name="CRUD Tests">
+        <classes>
+            <class name="com.db.automation.tests.DatabaseCrudTest"/>
+        </classes>
+    </test>
+
+    <test name="Data Validation Tests">
+        <classes>
+            <class name="com.db.automation.tests.DataValidationTest"/>
+        </classes>
+    </test>
+
+</suite>
