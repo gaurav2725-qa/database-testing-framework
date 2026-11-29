@@ -26,3 +26,7 @@ mvn clean test
 ```
 
 Database-backed tests require the configured MySQL service to be running.
+
+See [SQL_COVERAGE.md](SQL_COVERAGE.md) for additional join, subquery, query-plan,
+index, and stored-procedure practice. Those examples are not part of the automated
+suite; use only a disposable local database.
