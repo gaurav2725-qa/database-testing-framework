@@ -38,8 +38,8 @@ public class DatabaseManager {
         try {
             String url      = ConfigManager.getInstance().get("db.url");
             String driver   = ConfigManager.getInstance().get("db.driver");
-            String username = ConfigManager.getInstance().get("db.username");
-            String password = ConfigManager.getInstance().get("db.password");
+            String username = ConfigManager.getInstance().getRequired("db.username");
+            String password = ConfigManager.getInstance().getRequired("db.password");
 
             Class.forName(driver);
             connection = DriverManager.getConnection(

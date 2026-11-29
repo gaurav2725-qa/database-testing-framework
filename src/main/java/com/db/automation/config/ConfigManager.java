@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Locale;
 import java.util.Properties;
 
 public class ConfigManager {
@@ -46,9 +47,27 @@ public class ConfigManager {
     }
 
     public String get(String key) {
-        String value = properties.getProperty(key);
+        String environmentValue = System.getenv(toEnvironmentVariable(key));
+        String value = environmentValue == null || environmentValue.isBlank()
+                ? properties.getProperty(key) : environmentValue;
         if (value == null) logger.warn("Config key not found: {}", key);
         return value;
+    }
+
+    public String getRequired(String key) {
+        String value = get(key);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException(
+                    "Missing required configuration '" + key
+                            + "'. Set environment variable "
+                            + toEnvironmentVariable(key));
+        }
+        return value;
+    }
+
+    private String toEnvironmentVariable(String key) {
+        return key.replaceAll("[^A-Za-z0-9]+", "_")
+                .toUpperCase(Locale.ROOT);
     }
 
     public String get(String key, String defaultValue) {
