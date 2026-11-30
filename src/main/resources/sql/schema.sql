@@ -1,5 +1,3 @@
-USE automation_db;
-
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS users;
 

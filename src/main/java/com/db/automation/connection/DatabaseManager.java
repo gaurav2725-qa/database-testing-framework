@@ -39,18 +39,18 @@ public class DatabaseManager {
             String url      = ConfigManager.getInstance().get("db.url");
             String driver   = ConfigManager.getInstance().get("db.driver");
             String username = ConfigManager.getInstance().getRequired("db.username");
-            String password = ConfigManager.getInstance().getRequired("db.password");
+            String password = ConfigManager.getInstance().get("db.password");
 
             Class.forName(driver);
             connection = DriverManager.getConnection(
-                    url, username, password);
-            logger.info("MySQL connection established successfully");
+                    url, username, password == null ? "" : password);
+            logger.info("Database connection established successfully");
 
         } catch (ClassNotFoundException e) {
-            throw new RuntimeException("MySQL driver not found", e);
+            throw new RuntimeException("Database driver not found", e);
         } catch (SQLException e) {
             throw new RuntimeException(
-                    "MySQL connection failed: " + e.getMessage(), e);
+                    "Database connection failed: " + e.getMessage(), e);
         }
     }
 
@@ -95,7 +95,7 @@ public class DatabaseManager {
         try {
             if (connection != null && !connection.isClosed()) {
                 connection.close();
-                logger.info("MySQL connection closed");
+                logger.info("Database connection closed");
             }
         } catch (SQLException e) {
             logger.error("Error closing connection: {}",

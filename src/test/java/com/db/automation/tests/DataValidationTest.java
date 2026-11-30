@@ -14,6 +14,7 @@ import org.testng.annotations.Test;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Locale;
 
 @Feature("Data Validation")
 public class DataValidationTest extends BaseTest {
@@ -70,10 +71,10 @@ public class DataValidationTest extends BaseTest {
             logger.info("Correctly rejected duplicate email: {}",
                     e.getMessage());
             Assert.assertTrue(
-                    e.getMessage().contains("Duplicate")
-                            || e.getMessage().contains("duplicate")
-                            || e.getMessage().contains("unique")
-                            || e.getMessage().contains("UNIQUE"),
+                    e.getMessage().toLowerCase(Locale.ROOT)
+                            .contains("duplicate")
+                            || e.getMessage().toLowerCase(Locale.ROOT)
+                            .contains("unique"),
                     "Should be a unique constraint violation");
         }
     }

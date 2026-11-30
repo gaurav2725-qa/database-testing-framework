@@ -4,6 +4,7 @@ import com.db.automation.connection.DatabaseManager;
 import com.db.automation.utils.DatabaseUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.testng.annotations.AfterSuite;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
@@ -25,5 +26,10 @@ public class BaseTest {
     @AfterClass
     public void tearDown() {
         logger.info("===== TEST CLASS COMPLETE =====");
+    }
+
+    @AfterSuite(alwaysRun = true)
+    public void closeDatabase() {
+        DatabaseManager.getInstance().closeConnection();
     }
 }
