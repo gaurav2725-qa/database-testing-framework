@@ -2,6 +2,19 @@
 
 Java test framework for database connectivity, CRUD operations, and data validation.
 
+## Description and workflow
+
+**Description:** A Java database-testing project for connection checks, CRUD behavior, and data validation,
+using an isolated in-memory H2 database by default.
+
+**Workflow:**
+1. Tests create and use the isolated H2 test schema.
+2. The suite exercises database connectivity, CRUD operations, and data-validation cases.
+3. An optional MySQL configuration is available for a disposable schema; its schema script
+   drops and recreates tables.
+
+**Run and validate:** Run `mvn clean test` to execute the suite against H2 by default.
+
 ## Requirements
 
 - Java 17
